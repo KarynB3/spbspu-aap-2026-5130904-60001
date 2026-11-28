@@ -86,48 +86,11 @@ namespace mahlophe {
 
   void writeMatrix(std::ostream & output, const long long * matrix, std::size_t rows, std::size_t cols)
   {
-    output << rows << ' ' << cols << '\n';
+    output << rows << ' ' << cols;
 
-    for (std::size_t i = 0; i < rows; ++i) {
-      for (std::size_t j = 0; j < cols; ++j) {
-        const std::size_t index = i * cols + j;
-        output << matrix[index] << ' ';
-      }
-
-      output << '\n';
+    for (std::size_t i = 0; i < rows * cols; ++i) {
+      output << ' ' << matrix[i];
     }
-  }
-
-  bool processMatrix(std::ifstream & input, std::ofstream & output, long long * matrix, std::size_t rows,
-      std::size_t cols, std::size_t size)
-  {
-    for (std::size_t i = 0; i < size; ++i) {
-      if (!(input >> matrix[i])) {
-        std::cerr << "Error: invalid or incomplete matrix data\n";
-        return false;
-      }
-    }
-
-    char extraData = '\0';
-
-    if (input >> extraData) {
-      std::cerr << "Error: unexpected data after matrix\n";
-      return false;
-    }
-
-    const std::size_t diagonalCount = countNonZeroDiagonals(matrix, rows, cols);
-
-    transformMatrix(matrix, rows, cols);
-
-    output << diagonalCount << '\n';
-    writeMatrix(output, matrix, rows, cols);
-
-    if (!output) {
-      std::cerr << "Error: writing output failed\n";
-      return false;
-    }
-
-    return true;
   }
 }
 
@@ -169,47 +132,60 @@ int main(int argc, char * argv[])
 
   const std::size_t size = rows * cols;
 
-  if (!useHeap) {
-    if (size > mahlophe::MAX_SIZE) {
-      std::cerr << "Error: matrix exceeds fixed array capacity\n";
-      return 2;
-    }
+  if (!useHeap && size > mahlophe::MAX_SIZE) {
+    std::cerr << "Error: matrix exceeds fixed array capacity\n";
+    return 2;
+  }
 
-    long long fixedMatrix[mahlophe::MAX_SIZE];
+  long long fixedMatrix[mahlophe::MAX_SIZE];
+  long long * dynamicMatrix = nullptr;
+  long long * matrix = fixedMatrix;
 
-    std::ofstream output(argv[3]);
-
-    if (!output.is_open()) {
-      std::cerr << "Error: cannot open output file\n";
-      return 2;
-    }
-
-    if (!mahlophe::processMatrix(input, output, fixedMatrix, rows, cols, size)) {
-      return 2;
-    }
-  } else {
-    long long * dynamicMatrix = new (std::nothrow) long long[size];
-
-    if (dynamicMatrix == nullptr) {
+  if (useHeap) {
+    try {
+      dynamicMatrix = new long long[size];
+    } catch (const std::bad_alloc &) {
       std::cerr << "Error: memory allocation failed\n";
       return 2;
     }
+    matrix = dynamicMatrix;
+  }
 
-    std::ofstream output(argv[3]);
-
-    if (!output.is_open()) {
-      std::cerr << "Error: cannot open output file\n";
+  for (std::size_t i = 0; i < size; ++i) {
+    if (!(input >> matrix[i])) {
+      std::cerr << "Error: invalid or incomplete matrix data\n";
       delete[] dynamicMatrix;
       return 2;
     }
+  }
 
-    const bool success = mahlophe::processMatrix(input, output, dynamicMatrix, rows, cols, size);
+  char extraData = '\0';
 
+  if (input >> extraData) {
+    std::cerr << "Error: unexpected data after matrix\n";
     delete[] dynamicMatrix;
+    return 2;
+  }const std::size_t diagonalCount = mahlophe::countNonZeroDiagonals(matrix, rows, cols);
 
-    if (!success) {
-      return 2;
-    }
+  mahlophe::transformMatrix(matrix, rows, cols);
+
+  std::ofstream output(argv[3]);
+
+  if (!output.is_open()) {
+    std::cerr << "Error: cannot open output file\n";
+    delete[] dynamicMatrix;
+    return 2;
+  }
+
+  output << diagonalCount << '\n';
+  mahlophe::writeMatrix(output, matrix, rows, cols);
+  output << '\n';
+
+  delete[] dynamicMatrix;
+
+  if (!output) {
+    std::cerr << "Error: writing output failed\n";
+    return 2;
   }
 
   return 0;
