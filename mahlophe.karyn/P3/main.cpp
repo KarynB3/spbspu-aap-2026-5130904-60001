@@ -17,37 +17,37 @@ namespace mahlophe {
     std::size_t count = 0;
 
     for (std::size_t offset = 1; offset < cols; ++offset) {
-      bool containsZero = false;
+      bool contains_zero = false;
       const std::size_t length = (rows < cols - offset) ? rows : cols - offset;
 
       for (std::size_t i = 0; i < length; ++i) {
         const std::size_t index = i * cols + i + offset;
 
         if (matrix[index] == 0) {
-          containsZero = true;
+          contains_zero = true;
           break;
         }
       }
 
-      if (!containsZero) {
+      if (!contains_zero) {
         ++count;
       }
     }
 
     for (std::size_t offset = 1; offset < rows; ++offset) {
-      bool containsZero = false;
+      bool contains_zero = false;
       const std::size_t length = (rows - offset < cols) ? rows - offset : cols;
 
       for (std::size_t j = 0; j < length; ++j) {
         const std::size_t index = (j + offset) * cols + j;
 
         if (matrix[index] == 0) {
-          containsZero = true;
+          contains_zero = true;
           break;
         }
       }
 
-      if (!containsZero) {
+      if (!contains_zero) {
         ++count;
       }
     }
@@ -106,7 +106,7 @@ int main(int argc, char * argv[])
     return 1;
   }
 
-  const bool useHeap = argv[1][0] == '2';
+  const bool use_heap = argv[1][0] == '2';
 
   std::ifstream input(argv[2]);
 
@@ -115,16 +115,16 @@ int main(int argc, char * argv[])
     return 2;
   }
 
-  long long rowsValue = 0;
-  long long colsValue = 0;
+  long long rows_value = 0;
+  long long cols_value = 0;
 
-  if (!(input >> rowsValue >> colsValue) || rowsValue < 0 || colsValue < 0) {
+  if (!(input >> rows_value >> cols_value) || rows_value < 0 || cols_value < 0) {
     std::cerr << "Error: invalid matrix dimensions\n";
     return 2;
   }
 
-  const std::size_t rows = static_cast< std::size_t >(rowsValue);
-  const std::size_t cols = static_cast< std::size_t >(colsValue);
+  const std::size_t rows = static_cast< std::size_t >(rows_value);
+  const std::size_t cols = static_cast< std::size_t >(cols_value);
   if (cols != 0 && rows > std::numeric_limits< std::size_t >::max() / cols) {
     std::cerr << "Error: matrix is too large\n";
     return 2;
@@ -132,40 +132,40 @@ int main(int argc, char * argv[])
 
   const std::size_t size = rows * cols;
 
-  if (!useHeap && size > mahlophe::MAX_SIZE) {
+  if (!use_heap && size > mahlophe::MAX_SIZE) {
     std::cerr << "Error: matrix exceeds fixed array capacity\n";
     return 2;
   }
 
-  long long fixedMatrix[mahlophe::MAX_SIZE];
-  long long * dynamicMatrix = nullptr;
-  long long * matrix = fixedMatrix;
+  long long fixed_matrix[mahlophe::MAX_SIZE];
+  long long * dynamic_matrix = nullptr;
+  long long * matrix = fixed_matrix;
 
-  if (useHeap) {
+  if (use_heap) {
     try {
-      dynamicMatrix = new long long[size];
+      dynamic_matrix = new long long[size];
     } catch (const std::bad_alloc &) {
       std::cerr << "Error: memory allocation failed\n";
       return 2;
     }
-    matrix = dynamicMatrix;
+    matrix = dynamic_matrix;
   }
 
   for (std::size_t i = 0; i < size; ++i) {
     if (!(input >> matrix[i])) {
       std::cerr << "Error: invalid or incomplete matrix data\n";
-      delete[] dynamicMatrix;
+      delete[] dynamic_matrix;
       return 2;
     }
   }
 
-  char extraData = '\0';
+  char extra_data = '\0';
 
-  if (input >> extraData) {
+  if (input >> extra_data) {
     std::cerr << "Error: unexpected data after matrix\n";
-    delete[] dynamicMatrix;
+    delete[] dynamic_matrix;
     return 2;
-  }const std::size_t diagonalCount = mahlophe::countNonZeroDiagonals(matrix, rows, cols);
+  }const std::size_t diagonal_count = mahlophe::countNonZeroDiagonals(matrix, rows, cols);
 
   mahlophe::transformMatrix(matrix, rows, cols);
 
@@ -173,15 +173,15 @@ int main(int argc, char * argv[])
 
   if (!output.is_open()) {
     std::cerr << "Error: cannot open output file\n";
-    delete[] dynamicMatrix;
+    delete[] dynamic_matrix;
     return 2;
   }
 
-  output << diagonalCount << '\n';
+  output << diagonal_count << '\n';
   mahlophe::writeMatrix(output, matrix, rows, cols);
   output << '\n';
 
-  delete[] dynamicMatrix;
+  delete[] dynamic_matrix;
 
   if (!output) {
     std::cerr << "Error: writing output failed\n";
