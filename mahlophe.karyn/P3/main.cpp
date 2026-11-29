@@ -7,12 +7,12 @@
 namespace mahlophe {
   const std::size_t MAX_SIZE = 10000;
 
-  bool isValidMode(const char * mode)
+  bool isValidMode(const char *mode)
   {
     return mode[1] == '\0' && (mode[0] == '1' || mode[0] == '2');
   }
 
-  std::size_t countNonZeroDiagonals(const long long * matrix, std::size_t rows, std::size_t cols)
+  std::size_t countNonZeroDiagonals(const long long *matrix, std::size_t rows, std::size_t cols)
   {
     std::size_t count = 0;
 
@@ -55,7 +55,7 @@ namespace mahlophe {
     return count;
   }
 
-  void transformMatrix(long long * matrix, std::size_t rows, std::size_t cols)
+  void transformMatrix(long long *matrix, std::size_t rows, std::size_t cols)
   {
     for (std::size_t i = 0; i < rows; ++i) {
       for (std::size_t j = 0; j < cols; ++j) {
@@ -84,7 +84,7 @@ namespace mahlophe {
     }
   }
 
-  void writeMatrix(std::ostream & output, const long long * matrix, std::size_t rows, std::size_t cols)
+  void writeMatrix(std::ostream &output, const long long *matrix, std::size_t rows, std::size_t cols)
   {
     output << rows << ' ' << cols;
 
@@ -94,7 +94,7 @@ namespace mahlophe {
   }
 }
 
-int main(int argc, char * argv[])
+int main(int argc, char *argv[])
 {
   if (argc != 4) {
     std::cerr << "Error: expected 3 arguments\n";
@@ -138,8 +138,8 @@ int main(int argc, char * argv[])
   }
 
   long long fixed_matrix[mahlophe::MAX_SIZE];
-  long long * dynamic_matrix = nullptr;
-  long long * matrix = fixed_matrix;
+  long long *dynamic_matrix = nullptr;
+  long long *matrix = fixed_matrix;
 
   if (use_heap) {
     try {
@@ -165,7 +165,8 @@ int main(int argc, char * argv[])
     std::cerr << "Error: unexpected data after matrix\n";
     delete[] dynamic_matrix;
     return 2;
-  }const std::size_t diagonal_count = mahlophe::countNonZeroDiagonals(matrix, rows, cols);
+  }
+  const std::size_t diagonal_count = mahlophe::countNonZeroDiagonals(matrix, rows, cols);
 
   mahlophe::transformMatrix(matrix, rows, cols);
 
