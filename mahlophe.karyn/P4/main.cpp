@@ -63,8 +63,8 @@ namespace mahlophe {
 
 int main()
 {
-  const char *second = "abc_ef";
-  char *line = mahlophe::readLine(std::cin);
+  const char *const second = "abc_ef";
+  char *const line = mahlophe::readLine(std::cin);
   if (!line) {
     if (std::cin.fail()) {
       std::cerr << "Error: no input\n";
@@ -73,7 +73,7 @@ int main()
     }
     return 1;
   }
-  char *result = new (std::nothrow) char[std::strlen(line) + 1];
+  char *const result = new (std::nothrow) char[std::strlen(line) + 1];
   if (!result) {
     delete[] line;
     std::cerr << "Error: cannot allocate memory\n";
