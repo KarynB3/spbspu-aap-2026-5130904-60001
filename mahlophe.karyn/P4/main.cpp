@@ -42,8 +42,8 @@ char *readLine(std::istream &in) {
       char *const bigger = new (std::nothrow) char[cap * growth_factor];
       if (!bigger) {
         delete[] buf;
-        return nullptr;
-      }
+      return nullptr;
+    }
       std::memcpy(bigger, buf, len);
       delete[] buf;
       buf = bigger;
@@ -60,7 +60,8 @@ char *readLine(std::istream &in) {
 }
 } // namespace mahlophe
 
-int main() {
+int main()
+{
   const char *const second = "abc_ef";
   char *const line = mahlophe::readLine(std::cin);
   if (!line) {
