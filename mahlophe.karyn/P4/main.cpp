@@ -51,7 +51,8 @@ char *readLine(std::istream &in) {
     }
     buf[len++] = c;
   }
-if (len == 0 && in.fail()) {
+if (len == 0 && in.fail())
+  {
   delete[] buf;
   return nullptr;
 }
