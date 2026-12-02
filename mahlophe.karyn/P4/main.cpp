@@ -51,10 +51,10 @@ char *readLine(std::istream &in) {
     }
     buf[len++] = c;
   }
-  if (len == 0 && in.fail()) {
-    delete[] buf;
-    return nullptr;
-  }
+if (len == 0 && in.fail()) {
+  delete[] buf;
+  return nullptr;
+}
   buf[len] = '\0';
   return buf;
 }
