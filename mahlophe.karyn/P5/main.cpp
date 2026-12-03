@@ -15,11 +15,11 @@ namespace mahlophe {
       throw std::invalid_argument("Scale factor must be positive");
     }
     for (std::size_t i = 0; i < count; ++i) {
-      const rectangle_t beforeFrame = shapes[i]->getFrameRect();
+      const rectangle_t before_frame = shapes[i]->getFrameRect();
       shapes[i]->move(anchor);
-      const rectangle_t atAnchorFrame = shapes[i]->getFrameRect();
-      const double dx = beforeFrame.pos.x - atAnchorFrame.pos.x;
-      const double dy = beforeFrame.pos.y - atAnchorFrame.pos.y;
+      const rectangle_t at_anchor_frame = shapes[i]->getFrameRect();
+      const double dx = before_frame.pos.x - at_anchor_frame.pos.x;
+      const double dy = before_frame.pos.y - at_anchor_frame.pos.y;
       shapes[i]->scale(k);
       shapes[i]->move(dx * k, dy * k);
     }
@@ -38,22 +38,22 @@ namespace mahlophe {
   {
     constexpr double half = 0.5;
     const rectangle_t first = shapes[0]->getFrameRect();
-    double minX = first.pos.x - first.width * half;
-    double maxX = first.pos.x + first.width * half;
-    double minY = first.pos.y - first.height * half;
-    double maxY = first.pos.y + first.height * half;
+    double min_x = first.pos.x - first.width * half;
+    double max_x = first.pos.x + first.width * half;
+    double min_y = first.pos.y - first.height * half;
+    double max_y = first.pos.y + first.height * half;
 
     for (std::size_t i = 1; i < count; ++i) {
       const rectangle_t frame = shapes[i]->getFrameRect();
-      minX = std::min(minX, frame.pos.x - frame.width * half);
-      maxX = std::max(maxX, frame.pos.x + frame.width * half);
-      minY = std::min(minY, frame.pos.y - frame.height * half);
-      maxY = std::max(maxY, frame.pos.y + frame.height * half);
+      min_x = std::min(min_x, frame.pos.x - frame.width * half);
+      max_x = std::max(max_x, frame.pos.x + frame.width * half);
+      min_y = std::min(min_y, frame.pos.y - frame.height * half);
+      max_y = std::max(max_y, frame.pos.y + frame.height * half);
     }
 
-    const double width = maxX - minX;
-    const double height = maxY - minY;
-    const point_t center{minX + width * half, minY + height * half};
+    const double width = max_x - min_x;
+    const double height = max_y - min_y;
+    const point_t center{min_x + width * half, min_y + height * half};
     return {width, height, center};
   }
 
@@ -74,41 +74,41 @@ namespace mahlophe {
 int main()
 {
   try {
-    constexpr double rect1W = 4.0;
-    constexpr double rect1H = 2.0;
-    constexpr mahlophe::point_t rect1Pos{1.0, 2.0};
-    constexpr mahlophe::rectangle_t rect2Spec{3.0, 5.0, {-2.0, 1.0}};
+    constexpr double rect1_w = 4.0;
+    constexpr double rect1_h = 2.0;
+    constexpr mahlophe::point_t rect1_pos{1.0, 2.0};
+    constexpr mahlophe::rectangle_t rect2_spec{3.0, 5.0, {-2.0, 1.0}};
 
-    constexpr double bubbleR = 5.0;
-    constexpr mahlophe::point_t bubbleCirclePos{0.0, 0.0};
-    constexpr mahlophe::point_t bubbleAnchorPos{1.0, 1.0};
+    constexpr double bubble_r = 5.0;
+    constexpr mahlophe::point_t bubble_circle_pos{0.0, 0.0};
+    constexpr mahlophe::point_t bubble_anchor_pos{1.0, 1.0};
 
-    constexpr double ringInner = 2.0;
-    constexpr double ringOuter = 4.0;
-    constexpr mahlophe::point_t ringPos{-3.0, -3.0};
+    constexpr double ring_inner = 2.0;
+    constexpr double ring_outer = 4.0;
+    constexpr mahlophe::point_t ring_pos{-3.0, -3.0};
 
-    mahlophe::Rectangle rect1(rect1W, rect1H, rect1Pos);
-    mahlophe::Rectangle rect2(rect2Spec);
-    mahlophe::Bubble bubble(bubbleR, bubbleCirclePos, bubbleAnchorPos);
-    mahlophe::Ring ring(ringInner, ringOuter, ringPos);
+    mahlophe::Rectangle rect1(rect1_w, rect1_h, rect1_pos);
+    mahlophe::Rectangle rect2(rect2_spec);
+    mahlophe::Bubble bubble(bubble_r, bubble_circle_pos, bubble_anchor_pos);
+    mahlophe::Ring ring(ring_inner, ring_outer, ring_pos);
 
-    constexpr std::size_t shapeCount = 4;
-    mahlophe::Shape *shapes[shapeCount] = {&rect1, &rect2, &bubble, &ring};
+    constexpr std::size_t shape_count = 4;
+    mahlophe::Shape *shapes[shape_count] = {&rect1, &rect2, &bubble, &ring};
 
     std::cout << "Before scaling:\n";
-    mahlophe::printShapesInfo(std::cout, shapes, shapeCount);
+    mahlophe::printShapesInfo(std::cout, shapes, shape_count);
 
-    mahlophe::point_t scaleAnchor{0.0, 0.0};
-    double scaleFactor = 1.0;
-    if (!(std::cin >> scaleAnchor.x >> scaleAnchor.y >> scaleFactor) || scaleFactor <= 0.0) {
+    mahlophe::point_t scale_anchor{0.0, 0.0};
+    double scale_factor = 1.0;
+    if (!(std::cin >> scale_anchor.x >> scale_anchor.y >> scale_factor) || scale_factor <= 0.0) {
       std::cerr << "Invalid scaling parameters\n";
       return 1;
     }
 
-    mahlophe::scaleShapes(shapes, shapeCount, scaleAnchor, scaleFactor);
+    mahlophe::scaleShapes(shapes, shape_count, scale_anchor, scale_factor);
 
     std::cout << "After scaling:\n";
-    mahlophe::printShapesInfo(std::cout, shapes, shapeCount);
+    mahlophe::printShapesInfo(std::cout, shapes, shape_count);
   } catch (const std::exception &e) {
     std::cerr << e.what() << "\n";
     return 1;

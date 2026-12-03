@@ -7,18 +7,18 @@ namespace {
   constexpr double diameter_factor = 2.0;
 }
 
-mahlophe::Bubble::Bubble(double radius, const point_t &circleCenter, const point_t &anchorCenter):
+mahlophe::Bubble::Bubble(double radius, const point_t &circle_center, const point_t &anchor_center):
   radius_(radius),
-  circleCenter_(circleCenter),
-  anchorCenter_(anchorCenter)
+  circle_center_(circle_center),
+  anchor_center_(anchor_center)
 {
   if (radius_ <= 0.0) {
     throw std::invalid_argument("Invalid bubble radius");
   }
-  const double dx = anchorCenter_.x - circleCenter_.x;
-  const double dy = anchorCenter_.y - circleCenter_.y;
-  const double distSq = dx * dx + dy * dy;
-  if (distSq <= 0.0 || distSq >= radius_ * radius_) {
+  const double dx = anchor_center_.x - circle_center_.x;
+  const double dy = anchor_center_.y - circle_center_.y;
+  const double dist_sq = dx * dx + dy * dy;
+  if (dist_sq <= 0.0 || dist_sq >= radius_ * radius_) {
     throw std::invalid_argument("Bubble center must be strictly inside circle and distinct from circle center");
   }
 }
@@ -31,22 +31,22 @@ double mahlophe::Bubble::getArea() const
 mahlophe::rectangle_t mahlophe::Bubble::getFrameRect() const
 {
   const double side = diameter_factor * radius_;
-  return {side, side, circleCenter_};
+  return {side, side, circle_center_};
 }
 
 void mahlophe::Bubble::move(const point_t &pos)
 {
-  const double dx = pos.x - anchorCenter_.x;
-  const double dy = pos.y - anchorCenter_.y;
+  const double dx = pos.x - anchor_center_.x;
+  const double dy = pos.y - anchor_center_.y;
   move(dx, dy);
 }
 
 void mahlophe::Bubble::move(double dx, double dy)
 {
-  circleCenter_.x += dx;
-  circleCenter_.y += dy;
-  anchorCenter_.x += dx;
-  anchorCenter_.y += dy;
+  circle_center_.x += dx;
+  circle_center_.y += dy;
+  anchor_center_.x += dx;
+  anchor_center_.y += dy;
 }
 
 void mahlophe::Bubble::scale(double k)
@@ -54,9 +54,9 @@ void mahlophe::Bubble::scale(double k)
   if (k <= 0.0) {
     throw std::invalid_argument("Invalid scale factor");
   }
-  const double dx = circleCenter_.x - anchorCenter_.x;
-  const double dy = circleCenter_.y - anchorCenter_.y;
-  circleCenter_.x = anchorCenter_.x + dx * k;
-  circleCenter_.y = anchorCenter_.y + dy * k;
+  const double dx = circle_center_.x - anchor_center_.x;
+  const double dy = circle_center_.y - anchor_center_.y;
+  circle_center_.x = anchor_center_.x + dx * k;
+  circle_center_.y = anchor_center_.y + dy * k;
   radius_ *= k;
 }

@@ -6,7 +6,7 @@
 namespace mahlophe {
   class Bubble: public Shape {
   public:
-    Bubble(double radius, const point_t &circleCenter, const point_t &anchorCenter);
+    Bubble(double radius, const point_t &circle_center, const point_t &anchor_center);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &pos) override;
@@ -15,8 +15,8 @@ namespace mahlophe {
 
   private:
     double radius_;
-    point_t circleCenter_;
-    point_t anchorCenter_;
+    point_t circle_center_;
+    point_t anchor_center_;
   };
 }
 

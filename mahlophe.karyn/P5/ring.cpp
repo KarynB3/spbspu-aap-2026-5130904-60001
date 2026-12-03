@@ -6,24 +6,24 @@ namespace {
   constexpr double diameter_factor = 2.0;
 }
 
-mahlophe::Ring::Ring(double innerRadius, double outerRadius, const point_t &center):
-  innerRadius_(innerRadius),
-  outerRadius_(outerRadius),
+mahlophe::Ring::Ring(double inner_radius, double outer_radius, const point_t &center):
+  inner_radius_(inner_radius),
+  outer_radius_(outer_radius),
   center_(center)
 {
-  if (innerRadius_ <= 0.0 || outerRadius_ <= innerRadius_) {
+  if (inner_radius_ <= 0.0 || outer_radius_ <= inner_radius_) {
     throw std::invalid_argument("Invalid ring radii");
   }
 }
 
 double mahlophe::Ring::getArea() const
 {
-  return pi * (outerRadius_ * outerRadius_ - innerRadius_ * innerRadius_);
+  return pi * (outer_radius_ * outer_radius_ - inner_radius_ * inner_radius_);
 }
 
 mahlophe::rectangle_t mahlophe::Ring::getFrameRect() const
 {
-  const double side = diameter_factor * outerRadius_;
+  const double side = diameter_factor * outer_radius_;
   return {side, side, center_};
 }
 
@@ -43,6 +43,6 @@ void mahlophe::Ring::scale(double k)
   if (k <= 0.0) {
     throw std::invalid_argument("Invalid scale factor");
   }
-  innerRadius_ *= k;
-  outerRadius_ *= k;
+  inner_radius_ *= k;
+  outer_radius_ *= k;
 }

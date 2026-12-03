@@ -6,7 +6,7 @@
 namespace mahlophe {
   class Ring: public Shape {
   public:
-    Ring(double innerRadius, double outerRadius, const point_t &center);
+    Ring(double inner_radius, double outer_radius, const point_t &center);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &pos) override;
@@ -14,8 +14,8 @@ namespace mahlophe {
     void scale(double k) override;
 
   private:
-    double innerRadius_;
-    double outerRadius_;
+    double inner_radius_;
+    double outer_radius_;
     point_t center_;
   };
 }
