@@ -1,7 +1,7 @@
 #ifndef BUBBLE_HPP
 #define BUBBLE_HPP
 
-#include <shape.hpp>
+#include "shape.hpp"
 
 namespace mahlophe {
   class Bubble: public Shape {
