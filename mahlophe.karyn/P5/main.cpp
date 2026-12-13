@@ -2,11 +2,11 @@
 #include <cstddef>
 #include <iostream>
 #include <stdexcept>
-#include "base-types.hpp"
-#include "bubble.hpp"
-#include "rectangle.hpp"
-#include "ring.hpp"
-#include "shape.hpp"
+#include <base-types.hpp>
+#include <bubble.hpp>
+#include <rectangle.hpp>
+#include <ring.hpp>
+#include <shape.hpp>
 
 namespace mahlophe {
   void scaleShapes(Shape *const *shapes, std::size_t count, const point_t &anchor, double k)

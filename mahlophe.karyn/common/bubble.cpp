@@ -1,4 +1,4 @@
-#include "bubble.hpp"
+#include <bubble.hpp>
 #include <cmath>
 #include <stdexcept>
 
@@ -59,4 +59,9 @@ void mahlophe::Bubble::scale(double k)
   circle_center_.x = anchor_center_.x + dx * k;
   circle_center_.y = anchor_center_.y + dy * k;
   radius_ *= k;
+}
+
+mahlophe::Shape *mahlophe::Bubble::clone() const
+{
+  return new Bubble(*this);
 }
