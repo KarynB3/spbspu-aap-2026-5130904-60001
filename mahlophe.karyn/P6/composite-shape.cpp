@@ -41,9 +41,22 @@ mahlophe::CompositeShape::~CompositeShape()
 mahlophe::CompositeShape &mahlophe::CompositeShape::operator=(const CompositeShape &other)
 {
   if (this != &other) {
-    CompositeShape temp(other);
-    std::swap(size_, temp.size_);
-    std::swap(shapes_, temp.shapes_);
+    Shape **new_shapes = other.size_ > 0 ? new Shape *[other.size_] : nullptr;
+    std::size_t copied = 0;
+    try {
+      for (; copied < other.size_; ++copied) {
+        new_shapes[copied] = other.shapes_[copied]->clone();
+      }
+    } catch (...) {
+      for (std::size_t i = 0; i < copied; ++i) {
+        delete new_shapes[i];
+      }
+      delete[] new_shapes;
+      throw;
+    }
+    clear();
+    shapes_ = new_shapes;
+    size_ = other.size_;
   }
   return *this;
 }
