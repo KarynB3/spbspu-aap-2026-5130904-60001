@@ -41,7 +41,7 @@ mahlophe::CompositeShape::~CompositeShape()
 mahlophe::CompositeShape &mahlophe::CompositeShape::operator=(const CompositeShape &other)
 {
   if (this != &other) {
-    Shape **new_shapes = other.size_ > 0 ? new Shape *[other.size_] : nullptr;
+    Shape **const new_shapes = other.size_ > 0 ? new Shape *[other.size_] : nullptr;
     std::size_t copied = 0;
     try {
       for (; copied < other.size_; ++copied) {
@@ -88,7 +88,7 @@ void mahlophe::CompositeShape::add(std::size_t index, const Shape &shape)
   if (index > size_) {
     throw std::out_of_range("Index out of range");
   }
-  Shape **new_shapes = new Shape *[size_ + 1];
+  Shape **const new_shapes = new Shape *[size_ + 1];
   Shape *cloned = nullptr;
   try {
     cloned = shape.clone();
@@ -172,7 +172,7 @@ void mahlophe::CompositeShape::remove(std::size_t index)
     size_ = 0;
     return;
   }
-  Shape **new_shapes = new Shape *[size_ - 1];
+  Shape **const new_shapes = new Shape *[size_ - 1];
   for (std::size_t i = 0; i < index; ++i) {
     new_shapes[i] = shapes_[i];
   }
