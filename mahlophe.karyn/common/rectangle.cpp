@@ -42,3 +42,8 @@ void mahlophe::Rectangle::scale(double k)
   rect_.width *= k;
   rect_.height *= k;
 }
+
+mahlophe::Shape *mahlophe::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

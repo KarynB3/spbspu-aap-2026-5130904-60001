@@ -60,3 +60,8 @@ void mahlophe::Bubble::scale(double k)
   circle_center_.y = anchor_center_.y + dy * k;
   radius_ *= k;
 }
+
+mahlophe::Shape *mahlophe::Bubble::clone() const
+{
+  return new Bubble(*this);
+}

@@ -46,3 +46,8 @@ void mahlophe::Ring::scale(double k)
   inner_radius_ *= k;
   outer_radius_ *= k;
 }
+
+mahlophe::Shape *mahlophe::Ring::clone() const
+{
+  return new Ring(*this);
+}
