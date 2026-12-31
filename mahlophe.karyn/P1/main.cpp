@@ -21,8 +21,8 @@ namespace mahlophe
 int main()
 {
   size_t count = 0;
-  size_t sumDup = 0;
-  size_t incSeq = 0;
+  size_t sum_dup = 0;
+  size_t inc_seq = 0;
 
   int prev1 = 0;
   int prev2 = 0;
@@ -37,12 +37,12 @@ int main()
 
     if (count >= 1 && mahlophe::isIncreasing(x, prev1))
     {
-      ++incSeq;
+      ++inc_seq;
     }
 
     if (count >= 2 && mahlophe::isSumOfPrevious(x, prev1, prev2))
     {
-      ++sumDup;
+      ++sum_dup;
     }
 
     prev2 = prev1;
@@ -59,12 +59,12 @@ int main()
   if (count < 3)
   {
     std::cerr << "Error: sequence is too short for SUM-DUP\n";
-    std::cout << incSeq << "\n";
+    std::cout << inc_seq << "\n";
     return mahlophe::EXIT_SHORT_SEQ;
   }
 
-  std::cout << sumDup << "\n";
-  std::cout << incSeq << "\n";
+  std::cout << sum_dup << "\n";
+  std::cout << inc_seq << "\n";
 
   return mahlophe::EXIT_OK;
 }
