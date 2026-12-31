@@ -1,5 +1,5 @@
-#include <iostream>
 #include <cstddef>
+#include <iostream>
 
 namespace mahlophe
 {
@@ -28,14 +28,8 @@ int main()
   int prev2 = 0;
   int x = 0;
 
-  while (true)
+  while (std::cin >> x)
   {
-    if (!(std::cin >> x))
-    {
-      std::cerr << "Error: input is not a sequence\n";
-      return mahlophe::EXIT_INPUT_ERROR;
-    }
-
     if (x == 0)
     {
       break;
@@ -54,6 +48,12 @@ int main()
     prev2 = prev1;
     prev1 = x;
     ++count;
+  }
+
+  if (!std::cin)
+  {
+    std::cerr << "Error: input is not a sequence\n";
+    return mahlophe::EXIT_INPUT_ERROR;
   }
 
   if (count < 3)
